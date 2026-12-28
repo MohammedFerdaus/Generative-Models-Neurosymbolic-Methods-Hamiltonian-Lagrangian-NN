@@ -28,9 +28,9 @@ H = \tfrac12 (p_x^2 + p_y^2) + \tfrac12 (x^2 + y^2) + x^2 y - \tfrac13 y^3
 
 Stages B and C use Lennard-Jones clusters in 3D, in reduced units:
 
-```math
-H = \sum_i \tfrac12 \lVert p_i \rVert^2 + \sum_{i<j} 4 \left( r_{ij}^{-12} - r_{ij}^{-6} \right)
-```
+$$
+H = \sum_{i} \frac{1}{2} \lVert p_{i} \rVert^{2} + \sum_{i < j} 4 \left( r_{ij}^{-12} - r_{ij}^{-6} \right)
+$$
 
 Graph models are trained on 3 to 5 atoms and tested on up to 20.
 
