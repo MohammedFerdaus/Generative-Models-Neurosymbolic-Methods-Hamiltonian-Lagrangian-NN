@@ -120,11 +120,22 @@ All results use one seed.
  
 ![Rollout error vs number of atoms](figs/lj_derivative_size.png)
  
+Mean rollout error, approximate values read from the plot:
+ 
+| Method | N = 4 | N = 8 | N = 13 | N = 20 |
+|---|---|---|---|---|
+| True H, leapfrog | 0.14 | 0.48 | 0.70 | 0.86 |
+| True H, RK4 | 0.004 | 0.05 | 0.13 | 0.27 |
+| GNN | 1.3 | 2.2 | 4.2 | 11.2 |
+| HGNN | 0.44 | 0.97 | 1.3 | 1.7 |
+| Invariant HGNN | 0.64 | 1.2 | 1.5 | 1.6 |
+ 
 ### Findings
  
 - The HNN had about 10x lower maximum energy drift than the MLP.
 - At N = 20, both Hamiltonian graph models had far lower error and energy drift than the plain GNN.
 - The invariant HGNN had the lowest energy drift at N = 20, but the HGNN had lower rollout error at N = 4, 8 and 13.
+- Error grew with N even for RK4 and leapfrog on the true Hamiltonian, so part of the growth is not due to the learned models.
 - The classical solvers with the true Hamiltonian were more accurate and much faster than the learned models on Hénon-Heiles.
  
 ### Limitations
@@ -155,4 +166,3 @@ cd hamiltonian_gnn
 python tests.py a     # Stage A
 python tests.py bc    # Stages B and C
 ```
- 
