@@ -23,7 +23,7 @@ Can a network learn dynamics that respect conservation laws? Instead of predicti
 Stage A uses the Hénon-Heiles system:
 
 ```math
-H = \tfrac12 (p_x^2 + p_y^2) + \tfrac12 (x^2 + y^2) + x^2 y - \tfrac13 y^3
+H = \sum_i \tfrac12 \lVert p_i \rVert^2 + \sum_{i \lt j} 4 \left( r_{ij}^{-12} - r_{ij}^{-6} \right)
 ```
 
 Stages B and C use Lennard-Jones clusters in 3D, in reduced units:
